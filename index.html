@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet health log</title>
+<meta name="description" content="Bilingual (English / 한국어) pet health log for dogs and cats: daily calories, food per meal, water, weight change, feeding checklist and walk tracking, with login and sync across devices.">
+<meta name="theme-color" content="#f2882b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1a120c);--ink:light-dark(#2b1d12,#f6ece1);--mut:light-dark(#76604f,#bba796);--card:light-dark(#fff,#261b13);--line:light-dark(#eadccb,#433428);--or:light-dark(#f2882b,#8a4512);--orInk:light-dark(#2b1607,#fff3e6);--acc:light-dark(#1c66c9,#7db5ff);--soft:light-dark(#fff0df,#33231a);--cat:light-dark(#e6f0fd,#1b2a3f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:26px}h3{font-size:20px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);padding:6px 14px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:600}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--or);color:var(--orInk)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+header p{margin:10px 0 0;max-width:60ch;font-size:17px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.lang{display:flex;border:2px solid var(--orInk);border-radius:12px;overflow:hidden;flex:none}
+.lang button{border:0;border-radius:0;background:transparent;color:var(--orInk)}
+.lang button[aria-pressed=true]{background:var(--orInk);color:var(--or)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.stats div{background:color-mix(in srgb,var(--orInk) 10%,transparent);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-family:Jua,sans-serif;font-size:34px;line-height:1.1}
+.stats span{font-size:14px}
+.hero svg{width:100%;max-width:420px;display:block;margin-left:auto}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+#plist{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 100%}
+.chip{display:flex;gap:8px;align-items:center;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px 4px 6px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.chip span{white-space:nowrap}.chip small{color:var(--mut);font-weight:400}
+.ico{width:32px;height:32px;flex:none}
+.add{border-style:dashed}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.card h2{margin-bottom:14px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form .full{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px}
+.check input{width:24px;min-height:24px;height:24px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.big div{background:var(--soft);border-radius:14px;padding:12px}
+.big b{display:block;font-family:Jua,sans-serif;font-size:36px;line-height:1.05;color:var(--ink)}
+.big .hl{background:var(--or);color:var(--orInk)}.big .hl b{color:var(--orInk)}
+.big span{font-size:14px}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0}
+.meals{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.meals button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row label{flex:1 1 120px}
+.row button{flex:none}
+.kpis{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+.kpis div span{display:block;font-size:14px;color:var(--mut)}
+.kpis b{font-family:Jua,sans-serif;font-size:26px;font-weight:400}
+.up{color:light-dark(#c0461b,#ff9d6e)}.down{color:var(--acc)}
+.status{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700;background:var(--soft)}
+#wchart{width:100%;height:190px;display:block}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin:12px 0 4px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px}
+.bars i{display:block;background:var(--or);border-radius:8px 8px 3px 3px;min-height:3px}
+.bars .hit i{background:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;font-size:13px;color:var(--mut)}
+ul.log{list-style:none;padding:0;margin:12px 0 0}
+ul.log li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:2px 0}
+ul.log button{border:0;min-width:44px;color:var(--mut);background:transparent;font-size:20px}
+.empty{text-align:center;padding:48px 16px}
+.empty .row{justify-content:center}
+.del[data-sure]{background:#c0392b;color:#fff;border-color:#c0392b}
+.muted{color:var(--mut)}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:860px){header .wrap{grid-template-columns:1fr}.hero{display:none}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.big{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.bars i{transition:height .3s}}
+.tools{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+#login{border-color:var(--orInk);background:transparent;color:var(--orInk)}
+#sync{margin:0 0 14px;font-size:14px;color:var(--mut)}
+#sync::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--mut)}
+#sync[data-state=ok]::before{background:#2e9e5b}#sync[data-state=warn]::before{background:#d9822b}
+.banner{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--soft);border:1.5px solid var(--or);border-radius:14px;padding:10px 14px;margin-bottom:16px}
+.banner p{margin:0;flex:1 1 220px}
+dialog{border:0;border-radius:20px;padding:24px;max-width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0 / .45)}
+dialog form{display:grid;gap:12px}
+dialog p{margin:0}
+.or{text-align:center;color:var(--mut);font-size:14px}
+.primary{background:var(--or);border-color:var(--or);color:var(--orInk)}
+#lg-msg{font-weight:600;color:var(--acc)}
+#lg-msg:empty{display:none}
+footer .links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--acc)}
+#wipe{font-size:14px;min-height:44px;border-width:1.5px;border-color:var(--line);color:var(--mut)}
+#wipe[data-sure]{background:#c0392b;color:#fff;border-color:#c0392b}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <div class="top">
+    <h1 data-i="title">Pet health log</h1>
+    <div class="tools">
+     <div class="lang" role="group" aria-label="Language">
+      <button id="l-en" type="button" aria-pressed="true">EN</button>
+      <button id="l-ko" type="button" aria-pressed="false">한국어</button>
+     </div>
+     <button id="login" type="button" hidden>Log in</button>
+    </div>
+   </div>
+   <p data-i="sub">Feeding, calories, weight and walks for every dog and cat at home.</p>
+   <div class="stats">
+    <div><b id="s-dog">0</b><span data-i="dogs">Dogs</span></div>
+    <div><b id="s-cat">0</b><span data-i="cats">Cats</span></div>
+    <div><b id="s-meal">0/0</b><span data-i="mealsToday">Meals given today</span></div>
+    <div><b id="s-km">0</b><span data-i="walkWeek">km walked this week</span></div>
+   </div>
+  </div>
+  <div class="hero" aria-hidden="true">
+   <svg viewBox="0 0 420 260">
+    <ellipse cx="210" cy="246" rx="190" ry="12" fill="#000" opacity=".12"/>
+    <!-- dog -->
+    <path d="M70 245c-8-60 8-112 62-118 56 6 70 58 62 118z" fill="#c98a4b"/>
+    <path d="M150 245c8-50 0-95-18-112 44 12 58 60 54 112z" fill="#a86c34"/>
+    <ellipse cx="132" cy="236" rx="22" ry="11" fill="#f3dcc0"/>
+    <ellipse cx="96" cy="238" rx="18" ry="9" fill="#f3dcc0"/>
+    <circle cx="132" cy="92" r="52" fill="#d89a5a"/>
+    <path d="M86 70c-22 8-30 52-14 70 12-2 22-26 26-54z" fill="#8a5426"/>
+    <path d="M178 70c22 8 30 52 14 70-12-2-22-26-26-54z" fill="#8a5426"/>
+    <ellipse cx="132" cy="116" rx="30" ry="22" fill="#f3dcc0"/>
+    <circle cx="114" cy="88" r="6" fill="#2b1d12"/><circle cx="150" cy="88" r="6" fill="#2b1d12"/>
+    <circle cx="116" cy="86" r="2" fill="#fff"/><circle cx="152" cy="86" r="2" fill="#fff"/>
+    <ellipse cx="132" cy="106" rx="9" ry="7" fill="#2b1d12"/>
+    <path d="M122 120q10 9 20 0" stroke="#2b1d12" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M128 124q4 14 8 0" fill="#e2566b"/>
+    <rect x="98" y="140" width="68" height="10" rx="5" fill="#1c66c9"/>
+    <circle cx="132" cy="156" r="7" fill="#ffd34d"/>
+    <!-- cat -->
+    <path d="M240 245c-6-56 12-100 58-104 48 4 64 48 58 104z" fill="#8f9aa8"/>
+    <path d="M352 236c40 0 52-40 34-60-6 26-20 40-40 42z" fill="#7b8695"/>
+    <ellipse cx="282" cy="238" rx="16" ry="8" fill="#eef1f5"/><ellipse cx="316" cy="238" rx="16" ry="8" fill="#eef1f5"/>
+    <path d="M262 120c-6-30-2-50 4-62l26 26zM334 120c6-30 2-50-4-62l-26 26z" fill="#7b8695"/>
+    <path d="M268 72l14 16-12 6zM328 72l-14 16 12 6z" fill="#f2a7b5"/>
+    <ellipse cx="298" cy="120" rx="46" ry="40" fill="#a3adba"/>
+    <path d="M280 88q18-8 36 0M276 98q22-6 44 0" stroke="#7b8695" stroke-width="4" fill="none"/>
+    <ellipse cx="282" cy="120" rx="7" ry="9" fill="#2f3a2a"/><ellipse cx="314" cy="120" rx="7" ry="9" fill="#2f3a2a"/>
+    <ellipse cx="282" cy="121" rx="2.5" ry="7" fill="#111"/><ellipse cx="314" cy="121" rx="2.5" ry="7" fill="#111"/>
+    <path d="M293 134h10l-5 6z" fill="#e88a9c"/>
+    <path d="M298 140q-6 8-12 4M298 140q6 8 12 4" stroke="#2b1d12" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M268 136h-28M268 142l-26 6M328 136h28M328 142l26 6" stroke="#eef1f5" stroke-width="2" stroke-linecap="round"/>
+    <!-- bowl -->
+    <path d="M176 222h72l-8 24h-56z" fill="#1c66c9"/>
+    <ellipse cx="212" cy="222" rx="36" ry="7" fill="#7d4a20"/>
+    <circle cx="200" cy="219" r="4" fill="#a8672e"/><circle cx="214" cy="217" r="4" fill="#a8672e"/><circle cx="226" cy="220" r="4" fill="#a8672e"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <p id="sync" data-state="local"></p>
+  <div id="merge" class="banner" hidden>
+   <p id="merge-t"></p>
+   <button id="merge-y" type="button" class="primary" data-i="mergeYes">Move to account</button>
+   <button id="merge-n" type="button" data-i="mergeNo">Not now</button>
+  </div>
+  <div class="bar">
+   <div id="plist" role="group"></div>
+   <button id="add-dog" class="add" type="button" data-i="addDog">+ Add dog</button>
+   <button id="add-cat" class="add" type="button" data-i="addCat">+ Add cat</button>
+  </div>
+  <p id="exnote" class="note" hidden data-i="exNote">Example pets — edit or delete them freely.</p>
+  <div id="detail"></div>
+  <footer>
+   <p data-i="disclaimer">Calorie and water figures are estimates from standard veterinary formulas. Every animal differs — check with your vet, especially for weight loss, illness, pregnancy or growing pets.</p>
+   <p class="links"><a href="privacy.html" data-i="privacy">Privacy</a><button id="wipe" type="button" data-i="wipe">Delete all my data</button></p>
+  </footer>
+ </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="lg-title">
+ <form id="lg-form" method="dialog">
+  <h2 id="lg-title">Log in to sync</h2>
+  <p id="lg-why"></p>
+  <label><span id="lg-elabel">Email</span><input id="lg-email" type="email" autocomplete="email" required></label>
+  <button id="lg-send" type="submit" class="primary">Email me a login link</button>
+  <div id="lg-g" hidden><p class="or" id="lg-or">or</p><button id="lg-google" type="button" style="width:100%">Continue with Google</button></div>
+  <p id="lg-msg" role="status"></p>
+  <button id="lg-close" type="button">Close</button>
+ </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

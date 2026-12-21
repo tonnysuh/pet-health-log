@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · 개인정보 처리방침</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1a120c);--ink:light-dark(#2b1d12,#f6ece1);--mut:light-dark(#76604f,#bba796);--acc:light-dark(#1c66c9,#7db5ff)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px max(5vw,16px) 64px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px}h2{font-size:21px;margin:32px 0 6px}
+a{color:var(--acc)}.muted{color:var(--mut);font-size:14px}hr{border:0;border-top:1px solid var(--mut);opacity:.3;margin:40px 0}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">← 반려동물 건강관리장 / Pet health log</a></p>
+
+<h1>개인정보 처리방침</h1>
+<p class="muted">시행일: 2026-12-21</p>
+<h2>수집하는 정보</h2>
+<p>로그인하면 <b>이메일 주소</b>(또는 Google 계정 이메일)와 사용자가 직접 입력한 <b>반려동물 기록</b>(이름, 품종, 나이, 몸무게, 급식·산책 기록, 메모)을 저장합니다. 로그인하지 않으면 모든 기록은 사용자의 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+<h2>이용 목적</h2>
+<p>로그인과 여러 기기 간 기록 동기화에만 사용합니다. 광고, 판매, 제3자 제공에 사용하지 않습니다.</p>
+<h2>보관 위치와 접근</h2>
+<p>데이터는 Supabase(데이터베이스·인증 서비스)에 저장됩니다. 데이터베이스 보안 규칙에 따라 본인만 자신의 기록을 읽고 수정할 수 있습니다.</p>
+<h2>보관 기간과 삭제</h2>
+<p>앱 하단의 <b>내 데이터 모두 삭제</b> 버튼으로 언제든 모든 반려동물 기록을 삭제할 수 있습니다. 계정(이메일) 자체의 삭제는 아래 연락처로 요청해 주세요.</p>
+<h2>문의</h2>
+<p>운영자 연락처: <span class="contact"></span></p>
+
+<hr>
+
+<h1>Privacy policy</h1>
+<p class="muted">Effective: 2026-12-21</p>
+<h2>What we store</h2>
+<p>When you log in, we store your <b>email address</b> (or Google account email) and the <b>pet records</b> you enter (name, breed, age, weight, meal and walk logs, notes). Without logging in, everything stays in your browser and is never sent to a server.</p>
+<h2>Why</h2>
+<p>Only to log you in and keep your records in sync across your devices. Nothing is used for ads, sold or shared.</p>
+<h2>Where and who can see it</h2>
+<p>Data is stored with Supabase (database and login service). Database security rules allow only you to read and change your own records.</p>
+<h2>Keeping and deleting</h2>
+<p>Use <b>Delete all my data</b> at the bottom of the app to remove every pet record at any time. To delete the account (email) itself, contact the operator below.</p>
+<h2>Contact</h2>
+<p>Operator contact: <span class="contact"></span></p>
+</main>
+<script src="config.js"></script>
+<script>
+{const c=(window.PETCARE_CONFIG||{}).contact||"";document.querySelectorAll(".contact").forEach(e=>e.textContent=c||"—");}
+</script>
+</body>
+</html>
